@@ -963,7 +963,10 @@ function agregarFilaCatalogo() {
     return;
   }
 
-  materiasCatalogo.push({ anio: "", materia: "", profesor: "", comision: "", turno: "", horario: "", cupo: "" });
+  const newRow = { anio: "-", materia: "", profesor: "", comision: "", turno: "", horario: "", cupo: "" };
+  newRow.__editing = true;
+  newRow.__backup = getCatalogRowSnapshot(newRow);
+  materiasCatalogo.push(newRow);
   renderCatalogTable();
 }
 
@@ -1837,8 +1840,8 @@ function normalizeAssignedProfessors(commissionMeta) {
 }
 
 function normalizeAnio(raw) {
-  if (raw == null || raw === "") return "";
-  return String(raw).trim();
+  const value = raw == null ? "" : String(raw).trim();
+  return value || "-";
 }
 
 function normalizeCupo(raw) {
